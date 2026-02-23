@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Kaverilista v1</title>
+    </head>
+
+
+<h1>Kaverilista v1</h1>
+
+<p>Ohjelma kysyy kymmenen nimeä ja tulostaa ne listaan.</p>
+
+
+<p id="demo"></p>
+
+
+<button onclick="myFunction()">Aloita</button>
+
+
+<script>
+    const juuh = [];
+function myFunction() {
+
+
+
+  if (juuh.length <= 9) {
+    let nimi = prompt("Syötä nimi");
+    juuh.push(nimi);
+    myFunction();
+  }
+
+  let output = "";
+  for (let i = 0; i < juuh.length; i++) {
+    output += (i + 1) + ": " + juuh[i] + "<br>";
+  }
+
+  document.getElementById("demo").innerHTML = output;
+}
+</script>
+
+
+</body>
+</html>

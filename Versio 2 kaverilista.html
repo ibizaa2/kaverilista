@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kaverilista v2</title>
+</head>
+
+<body>
+
+<h1>Kaverilista v2</h1>
+
+
+<label>Syötä nimi: </label>
+<input id="Text"><br><br>
+<button id="mySubmit">Lisää</button>
+<button id="mySubmitz">Poista</button>
+<button id="mySubmitzz">Järjestä</button>
+<p id="output"></p>
+
+<script>
+  const juuh = [];
+
+  function updateOutput(){
+
+    let text = "";
+
+    for (let i = 0; i < juuh.length; i++) {
+      text += (i + 1) + ": " + juuh[i] + "<br>";
+  }
+
+  document.getElementById("output").innerHTML = text;
+  document.getElementById("Text").value = "";
+  }
+
+document.getElementById("mySubmit").onclick = function () {
+  const username = document.getElementById("Text").value;
+  juuh.push(username);
+
+  updateOutput();
+};
+
+document.getElementById("mySubmitz").onclick = function () {
+  const usernametodelete = document.getElementById("Text").value;
+  if (usernametodelete !== ""){
+  
+  let indeksi = juuh.indexOf(usernametodelete);
+  if (indeksi !== -1){
+    juuh.splice(indeksi, 1);
+    updateOutput();
+  } else {
+    alert("Nimeä ei löydy listasta")
+  }
+  
+
+
+
+  updateOutput();
+
+}
+};
+
+document.getElementById("mySubmitzz").onclick = function () {
+  juuh.sort(); 
+  updateOutput(); 
+};
+</script>
+
+</body>
+</html>
